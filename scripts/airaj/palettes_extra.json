@@ -1,0 +1,4 @@
+{"schemes": [
+  {"id": "slate", "en": "Slate Blue", "shell": {"hex": "#6E83A0", "finish": "satin"}, "middle": {"hex": "#252A31", "finish": "satin"},
+   "pod": "#6E83A0", "stripe": null, "ring": "#00C4EC"}
+]}

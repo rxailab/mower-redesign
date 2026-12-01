@@ -3,12 +3,14 @@
 #   blender -b mower_assembly.blend -P scripts/airaj/render_r1.py -- OUTPREFIX VIEWS RES SPP
 #   VIEWS: comma list of names from VW below or from CUSTOM_VIEWS="name=x:y:z:tx:ty:tz:lens;..." (metres, Z up, front of the mower = +X)
 # env:
-#   PALETTE=id | PALETTE_LIST=id,id|all    colour schemes from viewer/original/models/palettes.json (default: the blend's own black)
+#   PALETTE=id | PALETTE_LIST=id,id|all    colour schemes from viewer/original/models/palettes.json and scripts/airaj/palettes_extra.json
+#                                          (default: the blend's own black)
 #   MODE=studio (default)  transparent film, the original softbox lights, a shadow catcher floor (RGBA, shadow in alpha)
 #   MODE=sun               transparent film + shadow catcher, a warm low sun from SUN="azimuth_deg:elevation_deg" and a sky fill
 #                          (for compositing onto garden photos)
 #   MODE=backdrop          the blend's own grey cyclorama (opaque)
 #   DOCK=1                 the charging base (scripts/work/asm_dock.npz) under the mower, mower lifted onto the plate
+#   RING_E=strength        wheel-light emission (the blend's own: 1.4)
 #   ASPECT=w:h             frame aspect (default 3:2)   EXPOSURE=ev   PITCH="view=deg" (mower pitched nose-up, e.g. on a slope)
 import bpy, sys, os, json, math, mathutils
 import numpy as np
@@ -51,7 +53,10 @@ def apply_palette(pal):
     if pal.get('ring'):
         rl = hex_lin(pal['ring']); mx = max(rl) or 1.0; e = tuple(c / mx for c in rl); rp = bsdf('CyanRing')
         rp.inputs["Base Color"].default_value = (*[0.78 * c for c in e], 1); rp.inputs["Emission Color"].default_value = (*e, 1)
+    if os.environ.get('RING_E'): bsdf('CyanRing').inputs["Emission Strength"].default_value = float(os.environ['RING_E'])      # wheel light brightness
 PALS = {p['id']: p for p in json.load(open(os.path.join(ROOT, 'viewer', 'original', 'models', 'palettes.json')))['schemes']}
+_extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'palettes_extra.json')      # site-only schemes (not in the viewer's list)
+if os.path.exists(_extra): PALS.update({p['id']: p for p in json.load(open(_extra))['schemes']})
 
 # ---- charging base
 if os.environ.get('DOCK'):
