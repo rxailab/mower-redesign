@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-mower.webp" imagesrcset="assets/img/hero-mower-900.webp 900w, assets/img/hero-mower.webp 1800w" imagesizes="(max-width: 760px) 104vw, min(50vw, 780px)">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
     <a href="#design">Design</a>
     <a href="#technology">Technology</a>
     <a href="#closer">Closer look</a>
+    <a href="#apart">Take apart</a>
     <a href="#specs">Specs</a>
   </nav>
   <a class="pill pill-dark hdr-cta" href="#waitlist">Join waitlist</a>
@@ -118,6 +119,17 @@
     </div>
   </section>
 
+  <!-- exploded view (built with the teardown kit from scripts/sward/teardown) -->
+  <section class="apart" id="apart" aria-labelledby="apart-h">
+    <div class="wrap">
+      <h2 id="apart-h" class="h2 center rv">Take it apart.</h2>
+      <p class="apart-sub center rv">The real model, part by part. Drag sideways to turn it, or pick a part to see it on its own.</p>
+      <div class="apart-frame rv">
+        <iframe src="teardown/sward-teardown.html" title="Exploded 3D view of Sward One" loading="lazy" allow="fullscreen"></iframe>
+      </div>
+    </div>
+  </section>
+
   <!-- estimator -->
   <section class="choose wrap" id="choose" aria-labelledby="choose-h">
     <div class="choose-head rv">
@@ -207,7 +219,7 @@
       <p>A wire-free robot lawn mower.</p>
     </div>
     <nav class="ftr-cols" aria-label="Footer">
-      <div><h3>Product</h3><a href="#design">Design</a><a href="#technology">Technology</a><a href="#closer">Closer look</a><a href="#specs">Specs</a></div>
+      <div><h3>Product</h3><a href="#design">Design</a><a href="#technology">Technology</a><a href="#closer">Closer look</a><a href="#apart">Take apart</a><a href="#specs">Specs</a></div>
       <div><h3>Help</h3><a href="#choose">Lawn estimator</a><a href="#faq">Questions</a><a href="#waitlist">Waitlist</a></div>
     </nav>
   </div>
